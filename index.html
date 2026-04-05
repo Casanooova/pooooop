@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pocket Drive</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  background:#08101e;
+  color:white;
+}
+
+/* NAV */
+#menu {
+  display:flex;
+  gap:10px;
+  padding:12px;
+}
+
+.btn {
+  padding:10px 14px;
+  border-radius:10px;
+  border:none;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.home { background:linear-gradient(45deg,#00c6ff,#0072ff); }
+.store { background:linear-gradient(45deg,#ff7a18,#ff3d00); }
+.season { background:linear-gradient(45deg,#00e676,#00c853); }
+
+/* SECTIONS */
+.section {
+  display:none;
+  padding:20px;
+}
+
+.active { display:block; }
+
+/* PACKS */
+.pack {
+  background:linear-gradient(135deg,#ff00cc,#3333ff);
+  padding:20px;
+  border-radius:16px;
+  margin:10px 0;
+  box-shadow:0 0 20px rgba(255,255,255,0.2);
+  cursor:pointer;
+}
+
+/* TEAM COLORS */
+.teamCard {
+  padding:16px;
+  border-radius:14px;
+  margin:10px 0;
+  font-weight:bold;
+}
+
+/* GAME */
+#game {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:black;
+  z-index:100;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+  <button class="btn home" onclick="show('home')">Home</button>
+  <button class="btn store" onclick="show('store')">Pack Store</button>
+  <button class="btn season" onclick="show('season')">Seasons</button>
+</div>
+
+<div id="home" class="section active">
+  <h1>Pocket Drive</h1>
+  <p>Coins: <span id="coins">0</span></p>
+
+  <input id="codeInput" placeholder="Enter code"/>
+  <button onclick="redeem()">Redeem</button>
+</div>
+
+<div id="store" class="section">
+  <h2>Pack Store</h2>
+
+  <div class="pack" onclick="openPack('normal')">
+    🔥 Starter Pack
+  </div>
+
+  <div id="moangripPack" class="pack" style="display:none;background:linear-gradient(135deg,gold,orange);">
+    ⭐ MoanGrip Pack (85+)
+  </div>
+</div>
+
+<div id="season" class="section">
+  <h2>Season</h2>
+
+  <div id="teams"></div>
+
+  <button onclick="playGame()">Play Game</button>
+</div>
+
+<div id="game">
+  <button onclick="exitGame()">Exit</button>
+  <h1 style="color:white;text-align:center;margin-top:40%;">GAME RUNNING</h1>
+</div>
+
+<script>
+let coins = 0;
+let moangripUnlocked = false;
+
+const teams = [
+  {name:"Sharks", color:"#00c6ff"},
+  {name:"Tigers", color:"#ff3d00"},
+  {name:"Knights", color:"#9c27b0"}
+];
+
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* TEAM UI */
+function loadTeams(){
+  const el = document.getElementById("teams");
+  el.innerHTML = "";
+  teams.forEach(t=>{
+    const div = document.createElement("div");
+    div.className = "teamCard";
+    div.style.background = t.color;
+    div.innerText = t.name;
+    el.appendChild(div);
+  });
+}
+loadTeams();
+
+/* CODE SYSTEM */
+function redeem(){
+  const code = document.getElementById("codeInput").value.toLowerCase();
+
+  if(code === "moangrip"){
+    coins += 10000;
+    moangripUnlocked = true;
+    document.getElementById("moangripPack").style.display = "block";
+    alert("Moangrip redeemed: 10,000 coins + pack unlocked!");
+  }
+
+  updateCoins();
+}
+
+function updateCoins(){
+  document.getElementById("coins").innerText = coins;
+}
+
+/* PACKS */
+function openPack(type){
+  if(type === "normal"){
+    alert("You got a player!");
+  }
+}
+
+document.getElementById("moangripPack").onclick = function(){
+  alert("You got an 85+ player!");
+};
+
+/* GAME */
+function playGame(){
+  document.getElementById("game").style.display = "block";
+}
+
+function exitGame(){
+  if(confirm("Exit game?")){
+    document.getElementById("game").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
